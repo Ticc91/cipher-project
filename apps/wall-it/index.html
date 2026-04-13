@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wall-it</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../cipher.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="cipher-nav">
+    <a href="/" class="cipher-nav-logo">Cipher</a>
+    <span class="cipher-nav-tool">Floor Planner</span>
+  </nav>
+  <div id="app">
+    <aside id="toolbar">
+      <div id="brand">
+        <svg class="brand-icon" viewBox="0 0 44 40" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Outer room walls -->
+          <rect x="3" y="3" width="38" height="34" stroke="#4a9eff" stroke-width="3.5"
+                fill="rgba(0,102,204,0.12)" stroke-linejoin="round"/>
+          <!-- Interior dividing wall (top to mid) -->
+          <line x1="24" y1="3" x2="24" y2="24" stroke="#4a9eff" stroke-width="2.5"/>
+          <!-- Door leaf in interior wall -->
+          <line x1="24" y1="24" x2="15" y2="24" stroke="#88b4f0" stroke-width="2"/>
+          <!-- Door swing arc -->
+          <path d="M 24 24 A 9 9 0 0 0 24 15" fill="none" stroke="#88b4f0"
+                stroke-width="1.5" stroke-dasharray="3,2"/>
+        </svg>
+        <span class="brand-name">Wall-it</span>
+      </div>
+      <hr>
+      <div class="tool-group">
+        <button data-tool="select" title="Select / Move (V)">⊹ Select</button>
+        <button data-tool="wall" title="Draw Wall (W)">— Wall</button>
+        <button data-tool="room" title="Draw Room (R)">▭ Room</button>
+        <button data-tool="door" title="Place Door (D)">🚪 Door</button>
+        <button data-tool="window" title="Place Window (N)">🪟 Window</button>
+        <button data-tool="text" title="Add Label (T)">T Label</button>
+        <button data-tool="delete" title="Delete (Del)">✕ Delete</button>
+      </div>
+      <hr>
+      <div class="tool-group">
+        <button id="btn-undo" title="Undo (Ctrl+Z)">↩ Undo</button>
+        <button id="btn-redo" title="Redo (Ctrl+Y)">↪ Redo</button>
+      </div>
+      <hr>
+      <div class="tool-group">
+        <button id="btn-save" title="Save (Ctrl+S)">💾 Save</button>
+        <button id="btn-load" title="Load project">📂 Load</button>
+        <input type="file" accept=".json" id="file-input" style="display:none">
+        <button id="btn-export" title="Export PNG">🖼 PNG</button>
+      </div>
+      <hr>
+      <div class="tool-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="chk-lengths">
+          <span>Show lengths</span>
+        </label>
+      </div>
+      <div id="scale-legend">1 cell = 0.5 m</div>
+    </aside>
+
+    <main id="canvas-container">
+      <svg id="canvas" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <!-- Small grid: 1 cell = 20px = 0.5m -->
+          <pattern id="grid-small" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ddd" stroke-width="0.5"/>
+          </pattern>
+          <!-- Large grid: 2 cells = 40px = 1m (bolder) -->
+          <pattern id="grid-large" width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill="url(#grid-small)"/>
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#bbb" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <!-- viewport group — receives the pan/zoom transform -->
+        <g id="viewport">
+          <!-- Grid background extends far in all directions (must be inside viewport for grid to pan with content) -->
+          <rect id="grid-bg" x="-10000" y="-10000" width="20000" height="20000"
+                fill="url(#grid-large)" pointer-events="none"/>
+          <g id="elements-layer"></g>
+          <g id="preview-layer" pointer-events="none"></g>
+        </g>
+      </svg>
+      <!-- Measurement tooltip floats in screen space -->
+      <div id="measurement-tooltip"></div>
+    </main>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

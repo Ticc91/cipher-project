@@ -1,0 +1,82 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: system-ui, sans-serif; font-size: 13px; background: #f0f2f5; overflow: hidden; height: 100vh; }
+
+#app { display: flex; height: calc(100vh - 52px); }
+
+#toolbar {
+  width: 120px; flex-shrink: 0;
+  background: #1e2127; color: #ccc;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 10px 8px; overflow-y: auto;
+}
+
+#toolbar hr { border: none; border-top: 1px solid #333; margin: 2px 0; }
+
+#brand {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; padding: 6px 0 2px;
+}
+.brand-icon { width: 44px; height: auto; }
+.brand-name {
+  font-size: 14px; font-weight: 700; color: #fff;
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+.tool-group { display: flex; flex-direction: column; gap: 4px; }
+
+#toolbar button {
+  background: #2a2d36; color: #ccc; border: 1px solid #3a3d46;
+  border-radius: 5px; padding: 7px 6px; cursor: pointer;
+  text-align: left; font-size: 12px; display: block; width: 100%;
+  transition: background 0.15s;
+}
+#toolbar button:hover { background: #3a3d46; }
+#toolbar button.active { background: #0066cc; color: white; border-color: #0055aa; }
+
+#scale-legend {
+  margin-top: auto; font-size: 10px; color: #666;
+  text-align: center; padding-top: 8px;
+}
+
+#canvas-container { flex: 1; position: relative; overflow: hidden; background: white; }
+
+#canvas { width: 100%; height: 100%; display: block; cursor: crosshair; user-select: none; -webkit-user-select: none; }
+
+/* Cursor overrides per active tool */
+body[data-tool="select"] #canvas { cursor: grab; }
+body[data-tool="delete"] #canvas { cursor: not-allowed; }
+
+.element { cursor: default; }
+body[data-tool="select"] .element { cursor: move; }
+body[data-tool="delete"] .element { cursor: pointer; }
+/* Selection highlight: implemented via SVG stroke overlay in the select tool (Task 8) */
+
+#measurement-tooltip {
+  position: absolute; display: none;
+  background: rgba(0,0,0,0.75); color: white;
+  padding: 3px 8px; border-radius: 4px; font-size: 12px;
+  pointer-events: none; white-space: nowrap;
+  transform: translateY(-100%);
+}
+
+/* Text resize handle — only visible with select tool active */
+.text-resize-handle { display: none; cursor: ew-resize; }
+body[data-tool="select"] .text-resize-handle { display: block; }
+
+/* Show-lengths checkbox label */
+.toggle-label {
+  display: flex; align-items: center; gap: 6px;
+  color: #aaa; font-size: 11px; cursor: pointer;
+  padding: 4px 2px; user-select: none;
+}
+.toggle-label input[type="checkbox"] { cursor: pointer; accent-color: #0066cc; }
+
+/* Floating text input for text tool */
+.text-input-overlay {
+  position: fixed; z-index: 100;
+  background: white; border: 2px solid #0066cc;
+  padding: 3px 6px; font-size: 14px;
+  border-radius: 3px; min-width: 120px;
+  outline: none;
+}
