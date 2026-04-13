@@ -47,7 +47,7 @@ html, body {
 .drop-zone .error-msg {
   margin-top: 12px;
   font-size: 13px;
-  color: #dc2626;
+  color: var(--error);
   font-weight: 500;
 }
 
