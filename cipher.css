@@ -1,4 +1,12 @@
-/* cipher.css — Cipher shared design system */
+/**
+ * cipher.css — Shared design system for Cipher platform
+ *
+ * All tools import this file first, before their own style.css.
+ * Define only platform-wide tokens, resets, and shared components here.
+ *
+ * Import in HTML:
+ *   <link rel="stylesheet" href="../../cipher.css">
+ */
 
 /* ── Tokens ── */
 :root {
@@ -101,6 +109,8 @@ p  { color: var(--muted); }
 }
 
 .cipher-btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+.cipher-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* ── Cards ── */
 .cipher-card {
