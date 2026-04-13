@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher — No decoding required</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cipher.css">
+  <style>
+    html, body { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* Hero */
+    .hero {
+      padding: 80px 32px 64px;
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .hero .cipher-tag { margin-bottom: 20px; }
+    .hero h1 { color: var(--text); margin-bottom: 16px; }
+    .hero p { font-size: 16px; margin-bottom: 32px; }
+
+    /* Tools section */
+    .tools-section {
+      padding: 0 32px 80px;
+      max-width: 960px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .tools-label { margin-bottom: 16px; }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .tool-grid { grid-template-columns: 1fr; }
+      .hero { padding: 48px 20px 40px; }
+      .tools-section { padding: 0 20px 48px; }
+    }
+
+    .tool-card { display: flex; flex-direction: column; cursor: pointer; text-decoration: none; }
+    .tool-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-soft);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+    .tool-card h4 { color: var(--text); margin-bottom: 6px; }
+    .tool-card p { font-size: 13px; flex: 1; }
+    .tool-arrow { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 500; color: var(--accent); }
+    .tool-arrow.coming-soon { color: var(--subtle); }
+
+    .tool-card.disabled { opacity: 0.6; cursor: default; pointer-events: none; }
+    .tool-card.disabled:hover { border-color: var(--border); box-shadow: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="cipher-nav">
+    <a href="/" class="cipher-nav-logo">Cipher</a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <span class="cipher-tag">No decoding required</span>
+    <h1>Simple tools.<br>No tutorials.</h1>
+    <p>The apps you need, without the complexity you don't. Open a tool and start creating.</p>
+    <a href="#tools" class="cipher-btn cipher-btn-primary">Browse tools</a>
+  </section>
+
+  <!-- Tools -->
+  <section class="tools-section" id="tools">
+    <div class="cipher-label tools-label">Available now</div>
+    <div class="tool-grid">
+
+      <a href="/apps/wall-it/" class="cipher-card tool-card">
+        <div class="tool-icon">📐</div>
+        <h4>Floor Planner</h4>
+        <p>Draw simple 2D blueprints and floor plans in minutes — no CAD software needed.</p>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <a href="/apps/bg-eraser/" class="cipher-card tool-card">
+        <div class="tool-icon">✂️</div>
+        <h4>Background Eraser</h4>
+        <p>Remove backgrounds from any photo instantly. Drop an image, download the result.</p>
+        <span class="tool-arrow">Open tool →</span>
+      </a>
+
+      <div class="cipher-card tool-card disabled">
+        <div class="tool-icon">🖼️</div>
+        <h4>Photo Editor</h4>
+        <p>Crop, rotate, adjust brightness and contrast — nothing more than what you need.</p>
+        <span class="tool-arrow coming-soon">Coming soon</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="cipher-footer">
+    <span class="cipher-footer-logo">Cipher</span>
+    <p>No decoding required.</p>
+  </footer>
+
+</body>
+</html>
