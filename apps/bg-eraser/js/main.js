@@ -25,9 +25,10 @@ export function validateFile(file) {
 // ── State ──────────────────────────────────────────────────────────────────
 
 // phase: 'idle' | 'processing' | 'done' | 'error'
-let phase = 'idle';
-let originalURL = null;  // object URL for the original image
-let resultURL = null;    // object URL for the result blob
+let phase        = 'idle';
+let originalURL  = null;   // blob URL for the original image
+let resultURL    = null;   // blob URL for the result PNG
+let errorMessage = null;   // error string shown in error phase
 
 // ── DOM refs ───────────────────────────────────────────────────────────────
 
@@ -42,7 +43,6 @@ const btnAgain    = document.getElementById('btn-again');
 // ── Render ─────────────────────────────────────────────────────────────────
 
 function render() {
-  // Reset visibility
   dropZone.style.display   = 'none';
   resultView.style.display = 'none';
   dropZone.classList.remove('processing');
@@ -54,11 +54,9 @@ function render() {
       <h3>Remove any background</h3>
       <p>Drop an image here, or click to upload</p>
       <p style="margin-top:8px;">JPG, PNG, WEBP · Max 10MB</p>
-      ${phase === 'error' ? `<div class="error-msg">${resultURL}</div>` : ''}
+      ${errorMessage ? `<div class="error-msg">${errorMessage}</div>` : ''}
     `;
-    if (phase === 'error') resultURL = null;
-    // Re-attach click listener since innerHTML replaced the element's children
-    dropZone.onclick = () => fileInput.click();
+    errorMessage = null;
   }
 
   if (phase === 'processing') {
@@ -73,9 +71,9 @@ function render() {
 
   if (phase === 'done') {
     resultView.style.display = 'flex';
-    imgOriginal.src = originalURL;
-    imgResult.src   = resultURL;
-    btnDownload.href = resultURL;
+    imgOriginal.src      = originalURL;
+    imgResult.src        = resultURL;
+    btnDownload.href     = resultURL;
     btnDownload.download = 'result.png';
   }
 }
@@ -105,21 +103,19 @@ async function removeBackground(file) {
 // ── File handling ──────────────────────────────────────────────────────────
 
 async function handleFile(file) {
-  // Validate
   const validation = validateFile(file);
   if (!validation.ok) {
-    resultURL = validation.error; // pass error message to render via resultURL
+    errorMessage = validation.error;
     phase = 'error';
     render();
     return;
   }
 
-  // Revoke previous object URLs to free memory
-  if (originalURL) URL.revokeObjectURL(originalURL);
-  if (resultURL)   URL.revokeObjectURL(resultURL);
+  // Revoke previous blob URLs before creating new ones
+  if (originalURL) { URL.revokeObjectURL(originalURL); originalURL = null; }
+  if (resultURL)   { URL.revokeObjectURL(resultURL);   resultURL   = null; }
 
   originalURL = URL.createObjectURL(file);
-  resultURL   = null;
   phase       = 'processing';
   render();
 
@@ -128,8 +124,8 @@ async function handleFile(file) {
     resultURL  = URL.createObjectURL(blob);
     phase      = 'done';
   } catch (err) {
-    resultURL = err.message; // pass error message to render via resultURL
-    phase     = 'error';
+    errorMessage = err.message;
+    phase        = 'error';
   }
 
   render();
@@ -137,13 +133,12 @@ async function handleFile(file) {
 
 // ── Event listeners ────────────────────────────────────────────────────────
 
-// Click to open file picker
 dropZone.addEventListener('click', () => fileInput.click());
+
 fileInput.addEventListener('change', () => {
   if (fileInput.files[0]) handleFile(fileInput.files[0]);
 });
 
-// Drag and drop
 dropZone.addEventListener('dragover', (e) => {
   e.preventDefault();
   dropZone.classList.add('drag-over');
@@ -156,8 +151,10 @@ dropZone.addEventListener('drop', (e) => {
   if (file) handleFile(file);
 });
 
-// "Try another image" resets to idle
 btnAgain.addEventListener('click', () => {
+  // Revoke blob URLs before resetting so they are freed immediately
+  if (originalURL) { URL.revokeObjectURL(originalURL); originalURL = null; }
+  if (resultURL)   { URL.revokeObjectURL(resultURL);   resultURL   = null; }
   phase = 'idle';
   fileInput.value = '';
   render();
