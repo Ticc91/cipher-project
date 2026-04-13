@@ -1,0 +1,151 @@
+/* cipher.css — Cipher shared design system */
+
+/* ── Tokens ── */
+:root {
+  --accent:       #1a3a6b;
+  --accent-soft:  #eef2f9;
+  --bg:           #f9f9f9;
+  --surface:      #ffffff;
+  --border:       #e5e7eb;
+  --text:         #111111;
+  --muted:        #6b7280;
+  --subtle:       #9ca3af;
+  --radius:       8px;
+  --radius-sm:    6px;
+  --radius-lg:    10px;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+h1 { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+h2 { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+h3 { font-size: 20px; font-weight: 600; }
+h4 { font-size: 15px; font-weight: 600; }
+p  { color: var(--muted); }
+
+.cipher-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* ── Nav bar ── */
+.cipher-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 52px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.cipher-nav-logo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.cipher-nav-tool {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ── Buttons ── */
+.cipher-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.cipher-btn-primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.cipher-btn-primary:hover { opacity: 0.88; }
+
+.cipher-btn-ghost {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--border);
+}
+
+.cipher-btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+/* ── Cards ── */
+.cipher-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.cipher-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ── Tag pill ── */
+.cipher-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 4px 12px;
+  border-radius: 100px;
+}
+
+/* ── Footer ── */
+.cipher-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.cipher-footer-logo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cipher-footer p {
+  font-size: 12px;
+  color: var(--subtle);
+}
