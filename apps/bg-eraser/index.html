@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Background Eraser — Cipher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../cipher.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="cipher-nav">
+    <a href="/" class="cipher-nav-logo">Cipher</a>
+    <span class="cipher-nav-tool">Background Eraser</span>
+  </nav>
+
+  <main class="tool-main" id="app">
+
+    <!-- State: idle -->
+    <div class="drop-zone" id="drop-zone">
+      <div class="drop-icon">✂️</div>
+      <h3>Remove any background</h3>
+      <p>Drop an image here, or click to upload</p>
+      <p style="margin-top: 8px;">JPG, PNG, WEBP · Max 10MB</p>
+      <div class="error-msg" id="error-msg" style="display:none;"></div>
+    </div>
+
+    <!-- Hidden file input -->
+    <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" style="display:none;">
+
+    <!-- State: result (hidden until done) -->
+    <div class="result-view" id="result-view" style="display:none;">
+      <div class="result-panels">
+        <div class="result-panel">
+          <div class="result-panel-label">Original</div>
+          <img class="result-panel-image" id="img-original" alt="Original image">
+        </div>
+        <div class="result-panel">
+          <div class="result-panel-label">Background removed</div>
+          <img class="result-panel-image transparent" id="img-result" alt="Background removed">
+        </div>
+      </div>
+      <div class="result-actions">
+        <a class="cipher-btn cipher-btn-primary" id="btn-download">Download PNG</a>
+        <button class="cipher-btn cipher-btn-ghost" id="btn-again">Try another image</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

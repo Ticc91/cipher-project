@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BG Eraser Tests</title>
+  <style>
+    body { font-family: system-ui; padding: 24px; }
+    .pass { color: #16a34a; }
+    .fail { color: #dc2626; font-weight: 600; }
+    summary { cursor: pointer; font-weight: 600; margin: 8px 0; }
+    pre { background: #f3f4f6; padding: 12px; border-radius: 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h2>BG Eraser — Unit Tests</h2>
+  <div id="results"></div>
+
+  <script type="module">
+    import { validateFile } from '../js/main.js';
+
+    const results = [];
+
+    function assert(description, actual, expected) {
+      const pass = JSON.stringify(actual) === JSON.stringify(expected);
+      results.push({ description, pass, actual, expected });
+    }
+
+    // ── validateFile tests ──
+
+    // Valid JPEG under 10MB
+    const validJpeg = new File(['x'.repeat(100)], 'photo.jpg', { type: 'image/jpeg' });
+    assert('accepts valid JPEG', validateFile(validJpeg), { ok: true });
+
+    // Valid PNG
+    const validPng = new File(['x'.repeat(100)], 'photo.png', { type: 'image/png' });
+    assert('accepts valid PNG', validateFile(validPng), { ok: true });
+
+    // Valid WEBP
+    const validWebp = new File(['x'.repeat(100)], 'photo.webp', { type: 'image/webp' });
+    assert('accepts valid WEBP', validateFile(validWebp), { ok: true });
+
+    // Wrong type
+    const gif = new File(['x'.repeat(100)], 'anim.gif', { type: 'image/gif' });
+    assert('rejects GIF', validateFile(gif), { ok: false, error: 'Only JPG, PNG, and WEBP images are supported.' });
+
+    // Too large (10MB + 1 byte)
+    const bigFile = new File(['x'.repeat(10 * 1024 * 1024 + 1)], 'big.jpg', { type: 'image/jpeg' });
+    assert('rejects file over 10MB', validateFile(bigFile), { ok: false, error: 'Image must be under 10MB.' });
+
+    // Exactly 10MB (should pass)
+    const exactFile = new File(['x'.repeat(10 * 1024 * 1024)], 'exact.jpg', { type: 'image/jpeg' });
+    assert('accepts file exactly 10MB', validateFile(exactFile), { ok: true });
+
+    // ── Render results ──
+    const container = document.getElementById('results');
+    const pass = results.filter(r => r.pass).length;
+    const total = results.length;
+    container.innerHTML = `<p><strong>${pass}/${total} passing</strong></p>` +
+      results.map(r => `
+        <details ${r.pass ? '' : 'open'}>
+          <summary class="${r.pass ? 'pass' : 'fail'}">
+            ${r.pass ? '✓' : '✗'} ${r.description}
+          </summary>
+          ${r.pass ? '' : `<pre>Expected: ${JSON.stringify(r.expected)}\nActual:   ${JSON.stringify(r.actual)}</pre>`}
+        </details>
+      `).join('');
+  </script>
+</body>
+</html>
